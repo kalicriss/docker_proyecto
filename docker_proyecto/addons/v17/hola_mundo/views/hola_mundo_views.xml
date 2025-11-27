@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista de árbol (lista) -->
+    <record id="view_hola_mundo_tree" model="ir.ui.view">
+        <field name="name">hola.mundo.tree</field>
+        <field name="model">hola.mundo</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="fecha_creacion"/>
+                <field name="activo"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vista de formulario SIMPLIFICADA -->
+    <record id="view_hola_mundo_form" model="ir.ui.view">
+        <field name="name">hola.mundo.form</field>
+        <field name="model">hola.mundo</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="fecha_creacion"/>
+                            <field name="activo"/>
+                        </group>
+                        <group>
+                            <field name="mensaje" nolabel="1" placeholder="Escribe tu mensaje aquí..." colspan="2"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acciones -->
+    <record id="action_hola_mundo" model="ir.actions.act_window">
+        <field name="name">Hola Mundo</field>
+        <field name="res_model">hola.mundo</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primer registro Hola Mundo
+            </p>
+        </field>
+    </record>
+
+    <!-- Menú -->
+    <menuitem 
+        id="menu_hola_mundo_root" 
+        name="Hola Mundo" 
+        sequence="10"
+    />
+    
+    <menuitem 
+        id="menu_hola_mundo" 
+        name="Registros Hola Mundo" 
+        parent="menu_hola_mundo_root" 
+        action="action_hola_mundo" 
+        sequence="10"
+    />
+</odoo>
